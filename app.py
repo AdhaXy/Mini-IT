@@ -2,79 +2,80 @@ from flask import Flask, render_template, request, redirect, url_for, jsonify
 
 app = Flask(__name__)
 
+# the list where we save all the bookings
 viewings = []
 next_id = 1
 
 
-# check if the same property already has a viewing at that date and time
-def is_double_booked(property_name, date, time):
-    for v in viewings:
-        if v["property"] == property_name and v["date"] == date and v["time"] == time:
-            return True
-    return False
-
-
-# HOME PAGE 
+# home page
 @app.route("/")
 def home():
-    error = request.args.get("error")  # message if something went wrong
+    error = request.args.get("error")
     return render_template("index.html", viewings=viewings, error=error)
 
 
-# ADD A VIEWING 
+# add a booking
 @app.route("/add", methods=["POST"])
-def add_viewing():
+def add():
     global next_id
 
-    # get the data from the form
-    name = request.form.get("name", "").strip()
-    property_name = request.form.get("property", "").strip()
-    date = request.form.get("date", "")
-    time = request.form.get("time", "")
+    name = request.form.get("name")
+    property_name = request.form.get("property")
+    date = request.form.get("date")
+    time = request.form.get("time")
 
-    # make sure nothing is empty
+    # check if any box is empty
     if name == "" or property_name == "" or date == "" or time == "":
-        return redirect(url_for("home", error="Please fill in all the fields."))
+        return redirect(url_for("home", error="Please fill in all the boxes."))
 
-    # make sure the slot is free
-    if is_double_booked(property_name, date, time):
-        return redirect(url_for("home", error="That time is already booked for this property."))
+    # check if the time is already taken
+    for v in viewings:
+        if v["property"] == property_name and v["date"] == date and v["time"] == time:
+            return redirect(url_for("home", error="That time is already booked."))
 
-    new_viewing = {
+    # save the booking
+    viewing = {
         "id": next_id,
         "name": name,
         "property": property_name,
         "date": date,
         "time": time,
     }
-    viewings.append(new_viewing)
-    next_id += 1
+    viewings.append(viewing)
+    next_id = next_id + 1
 
     return redirect(url_for("home"))
 
 
-# DELETE A VIEWING
+# delete a booking
 @app.route("/delete/<int:viewing_id>", methods=["POST"])
-def delete_viewing(viewing_id):
+def delete(viewing_id):
     for v in viewings:
         if v["id"] == viewing_id:
             viewings.remove(v)
-            break
     return redirect(url_for("home"))
 
 
-# API - returns all the viewings as JSON (useful for testing)
+# show all bookings as JSON
 @app.route("/api/viewings")
 def api_viewings():
     return jsonify(viewings)
 
 
+# placeholder for route (the route optimisation is not done yet)
+@app.route("/api/optimise", methods=["POST"])
+def optimise():
+    data = request.get_json()
+    if data is None or "locations" not in data:
+        return jsonify({"error": "Please send locations."}), 400
+    return jsonify({"message": "Not done yet (Part 3)", "order": data["locations"]})
+
+
 # page not found
 @app.errorhandler(404)
-def page_not_found(e):
-    return "<h1>404 - Page not found</h1><a href='/'>Go back home</a>", 404
+def not_found(e):
+    return "<h1>404 - Page not found</h1>", 404
 
 
-# start the server
 if __name__ == "__main__":
     app.run(debug=True)
