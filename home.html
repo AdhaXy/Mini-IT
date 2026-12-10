@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Viewing Scheduler</title>
+</head>
+<body>
+    <h1>Smart Viewing Scheduler</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <h2>Book a viewing</h2>
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Your name"><br>
+        <input type="text" name="property" placeholder="Property"><br>
+        <input type="date" name="date"><br>
+        <input type="time" name="time"><br>
+        <button type="submit">Book</button>
+    </form>
+
+    <h2>All viewings</h2>
+    {% if viewings %}
+    <table border="1" cellpadding="8">
+        <tr><th>Name</th><th>Property</th><th>Date</th><th>Time</th><th></th></tr>
+        {% for v in viewings %}
+        <tr>
+            <td>{{ v.name }}</td>
+            <td>{{ v.property }}</td>
+            <td>{{ v.date }}</td>
+            <td>{{ v.time }}</td>
+            <td>
+                <form action="/delete/{{ v.id }}" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No viewings booked yet.</p>
+    {% endif %}
+</body>
+</html>
