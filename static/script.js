@@ -1,27 +1,59 @@
-// Minor form helpers: add and remove property rows.
-const list = document.getElementById("property-list");
-const template = document.getElementById("row-template");
-const addButton = document.getElementById("add-row");
-const maxRows = Number(list.dataset.max);
+// Add and remove destination cards without refreshing the page.
+const propertyList = document.getElementById("propertyList");
+const addPropertyButton = document.getElementById("addProperty");
 
-function renumberRows() {
-  list.querySelectorAll(".property-row").forEach((row, index) => {
-    row.querySelector(".row-number").textContent = "Property " + (index + 1);
-  });
-  addButton.disabled = list.children.length >= maxRows;
+// Update the destination labels after a card is added or removed.
+function updatePropertyNumbers() {
+    const propertyCards = propertyList.querySelectorAll(".property-item");
+
+    propertyCards.forEach((card, index) => {
+        const numberLabel = card.querySelector(".property-number");
+        const removeButton = card.querySelector(".remove-button");
+
+        numberLabel.textContent = `Destination ${index + 1}`;
+
+        // Keep at least one destination in the form.
+        removeButton.disabled = propertyCards.length === 1;
+    });
 }
 
-addButton.addEventListener("click", () => {
-  if (list.children.length >= maxRows) return;
-  list.appendChild(template.content.cloneNode(true));
-  renumberRows();
-});
+// Create another destination form using the same input names.
+addPropertyButton.addEventListener("click", function () {
+    const newCard = document.createElement("div");
+    newCard.className = "property-item";
 
-list.addEventListener("click", (event) => {
-  if (!event.target.classList.contains("remove-row")) return;
-  if (list.children.length === 1) return; // keep at least one row
-  event.target.closest(".property-row").remove();
-  renumberRows();
-});
+    newCard.innerHTML = `
+        <div class="property-topline">
+            <span class="property-number"></span>
+            <button type="button" class="remove-button">Remove</button>
+        </div>
 
-renumberRows();
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Property / place name</label>
+                <input type="text" name="property_name[]" placeholder="e.g. Tamarind Square" required>
+            </div>
+
+            <div class="form-group">
+                <label>Viewing duration</label>
+                <select name="viewing_duration[]" required>
+                    <option value="">Select duration</option>
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60">1 hour</option>
+                    <option value="90">1 hour 30 minutes</option>
+                    <option value="120">2 hours</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Full address</label>
+                <input type="text" name="property_address[]" placeholder="Enter the destination address" required>
+            </div>
+        </div>
+    `;
+
+    propertyList.appendChild(newCard);
+    updatePropertyNumbers();
+});
