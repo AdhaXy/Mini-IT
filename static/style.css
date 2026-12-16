@@ -51,14 +51,12 @@ a {
     gap: 25px;
 }
 
+/* Main website title */
 .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
     color: var(--navy);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
 }
 
 .brand-mark {
