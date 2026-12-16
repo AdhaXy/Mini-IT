@@ -1,5 +1,5 @@
 # app.py - Smart Viewing Scheduler (form, validation, routes)
-from datetime import datetime
+from datetime import datetime, date
 from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
@@ -10,7 +10,7 @@ MAX_PROPERTIES = 8
 
 
 def blank_property():
-    return {"title": "", "address": "", "duration": "30"}
+    return {"title": "", "address": "", "duration": ""}
 
 
 def parse_tour_form(form):
@@ -24,10 +24,19 @@ def parse_tour_form(form):
 
     start_location = form.get("starting_location", "").strip()
     start_time = form.get("tour_start_time", "").strip()
+    tour_date = form.get("tour_date", "").strip()
 
     # 1. Starting point
     if not start_location:
         errors.append("Enter a starting address or landmark.")
+
+    # 1b. Tour date (YYYY-MM-DD, not in the past)
+    try:
+        parsed_date = datetime.strptime(tour_date, "%Y-%m-%d").date()
+        if parsed_date < date.today():
+            errors.append("Tour date cannot be in the past.")
+    except ValueError:
+        errors.append("Pick a valid tour date.")
 
     # 2. Tour start time (HH:MM)
     try:
@@ -84,6 +93,7 @@ def parse_tour_form(form):
 
     tour = {
         "start_location": start_location,
+        "date": tour_date,
         "start_time": start_time,
         "properties": cleaned_properties,
     }
