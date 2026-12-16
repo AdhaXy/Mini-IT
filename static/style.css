@@ -523,7 +523,9 @@ a {
 
 .site-footer p {
     margin: 0;
-    font-size: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 11.0px;
 }
 
 /* Responsive layout for tablets and phones */
