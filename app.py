@@ -1,11 +1,8 @@
 # app.py - Smart Viewing Scheduler (form, validation, routes)
 from datetime import datetime
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
-
-# Secret key is needed to use Flask sessions
-app.secret_key = "smart_viewing_secret_key"
 
 MIN_DURATION = 5     # minutes
 MAX_DURATION = 240   # minutes
@@ -133,12 +130,8 @@ def plan():
 # Guest mode route
 @app.route('/guest')
 def guest():
-
-    # Remember that the user is using guest mode
-    session['guest_mode'] = True
-
-    # Redirect the guest to the scheduler page
-    return redirect(url_for('plan'))
+    # Allow guests to access the homepage without creating an account
+    return redirect(url_for('index'))
 
 if __name__ == "__main__":
     app.run(debug=True)

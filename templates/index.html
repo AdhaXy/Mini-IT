@@ -62,7 +62,7 @@
 
             <!-- Form submits to the Flask homepage route. Keep the field names
                  consistent with the variables used in app.py. -->
-                 <form class="planner-form" method="POST" action="{{ url_for('plan') }}"></form>
+                 <form class="planner-form" method="POST" action="{{ url_for('plan') }}">
                 <!-- SECTION 3: Tour information card -->
                 <div class="form-card">
                     <div class="card-heading">
@@ -158,6 +158,7 @@
                     <button type="submit" class="primary-button generate-button">
                         Generate my schedule <span>→</span>
                     </button>
+                    </form>
                 </div>
             </form>
         </section>
