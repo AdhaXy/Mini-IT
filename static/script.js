@@ -57,3 +57,36 @@ addPropertyButton.addEventListener("click", function () {
     propertyList.appendChild(newCard);
     updatePropertyNumbers();
 });
+
+// Event delegation means the remove buttons also work on newly added cards.
+propertyList.addEventListener("click", function (event) {
+    if (event.target.classList.contains("remove-button")) {
+        const propertyCards = propertyList.querySelectorAll(".property-item");
+
+        // Do not allow the user to remove the final remaining destination.
+        if (propertyCards.length > 1) {
+            event.target.closest(".property-item").remove();
+            updatePropertyNumbers();
+        }
+    }
+});
+
+// Small-screen navigation menu.
+const menuToggle = document.getElementById("menuToggle");
+const navbar = document.querySelector(".navbar");
+
+menuToggle.addEventListener("click", function () {
+    navbar.classList.toggle("menu-open");
+});
+
+// Set today's date as the earliest date that can be selected.
+const tourDateInput = document.getElementById("tour_date");
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+    .toISOString()
+    .split("T")[0];
+
+tourDateInput.min = localToday;
+
+// Run once when the page loads so the first Remove button is disabled.
+updatePropertyNumbers();
