@@ -23,11 +23,11 @@
                 <a href="#how-it-works">How It Works</a>
             </div>
 
-            <!-- These buttons are visual links for now.
-                 Actual login and registration need separate Flask routes. -->
-            <div class="account-links">
-                <a class="login-link" href="{{ url_for('login') if false else '#' }}">Log in</a>
-                <a class="signup-button" href="{{ url_for('register') if false else '#' }}">Create an account</a>
+            <!-- Guest mode: users can access the scheduler without registering -->
+             <div class="account-links">
+              <a class="signup-button" href="{{ url_for('guest') }}">
+                Continue as Guest
+              </a>
             </div>
 
             <!-- Mobile navigation button -->
@@ -62,7 +62,7 @@
 
             <!-- Form submits to the Flask homepage route. Keep the field names
                  consistent with the variables used in app.py. -->
-            <form class="planner-form" method="POST" action="/">
+                 <form class="planner-form" method="POST" action="{{ url_for('plan') }}"></form>
                 <!-- SECTION 3: Tour information card -->
                 <div class="form-card">
                     <div class="card-heading">

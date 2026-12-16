@@ -25,8 +25,8 @@ def parse_tour_form(form):
     """
     errors = []
 
-    start_location = form.get("start_location", "").strip()
-    start_time = form.get("start_time", "").strip()
+    start_location = form.get("starting_location", "").strip()
+    start_time = form.get("tour_start_time", "").strip()
 
     # 1. Starting point
     if not start_location:
@@ -39,9 +39,10 @@ def parse_tour_form(form):
         errors.append("Pick a valid tour start time.")
 
     # 3. Property rows (the form sends parallel lists)
-    titles = form.getlist("title")
-    addresses = form.getlist("address")
-    durations = form.getlist("duration")
+    # Retrieves all property names submitted by the user
+    titles = form.getlist("property_name[]")
+    addresses = form.getlist("property_address[]")
+    durations = form.getlist("viewing_duration[]")
 
     properties = []
     cleaned_properties = []
@@ -98,7 +99,7 @@ def index():
         "index.html",
         tour=None,
         errors=[],
-        form={"start_location": "", "start_time": "09:00"},
+        form={"starting_location": "", "tour_start_time": "09:00"},
         properties=[blank_property()],
         max_properties=MAX_PROPERTIES,
     )
