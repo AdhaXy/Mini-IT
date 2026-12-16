@@ -62,3 +62,48 @@
                 <div class="art-caption">Your day, organised.</div>
             </div>
         </section>
+         <!-- SECTION 3 and SECTION 4: Tour planning form -->
+        <section class="planner-section" id="plan-tour">
+            <div class="section-heading">
+                <p class="eyebrow">LET'S GET STARTED</p>
+                <h2>Plan your tour</h2>
+                <p>Enter your details and the places you want to visit.</p>
+            </div>
+
+            <!-- Form submits to the Flask homepage route. Keep the field names
+                 consistent with the variables used in app.py. -->
+            <form class="planner-form" method="POST" action="/">
+                <!-- SECTION 3: Tour information card -->
+                <div class="form-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="step-label">01 / TOUR DETAILS</span>
+                            <h3>Tour information</h3>
+                        </div>
+                        <span class="heading-icon">⌖</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="starting_location">Starting location</label>
+                            <input
+                                type="text"
+                                id="starting_location"
+                                name="starting_location"
+                                placeholder="e.g. MMU Cyberjaya"
+                                required
+                            >
+                            <small>Enter an address, landmark or location name.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tour_date">Tour date</label>
+                            <input type="date" id="tour_date" name="tour_date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tour_start_time">Starting time</label>
+                            <input type="time" id="tour_start_time" name="tour_start_time" value="09:00" required>
+                        </div>
+                    </div>
+                </div>
