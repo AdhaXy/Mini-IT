@@ -1,4 +1,4 @@
-# app.py - Smart Viewing Scheduler (Laila's part: form, validation, routes)
+# app.py - Smart Viewing Scheduler (form, validation, routes)
 from datetime import datetime
 from flask import Flask, render_template, request
 
