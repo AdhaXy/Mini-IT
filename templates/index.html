@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartView | Plan Your Tour</title>
+    <title>SmartViewScheduling | Plan Your Tour</title>
 
     <!-- Flask serves CSS files from the static folder. -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -14,7 +14,7 @@
         <nav class="navbar">
           <!-- Website name in the navigation bar -->
            <a class="brand" href="#home">
-            SmartViewingSchedule
+            SmartViewingScheduler
           </a>
 
             <div class="nav-links">
@@ -39,7 +39,7 @@
 
     <main>
         <!-- SECTION 2: Welcome banner / hero -->
-        <section class="welcome-section" id="how-it-works">
+        <section class="welcome-section">
             <div class="welcome-content">
                 <p class="eyebrow">A BETTER WAY TO PLAN YOUR DAY</p>
                 <h1>Make every stop<br><span>count.</span></h1>
@@ -169,7 +169,6 @@
                 <div class="submit-area">
                     <div>
                         <strong>Ready to plan your route?</strong>
-                        <p>You can review your destinations before generating the schedule.</p>
                     </div>
                     <button type="submit" class="primary-button generate-button">
                         Generate my schedule <span>→</span>
@@ -179,7 +178,7 @@
         </section>
 
         <!-- Short explanation of the process -->
-        <section class="how-section">
+        <section class="how-section" id="how-it-works">
             <div class="section-heading">
                 <p class="eyebrow">SIMPLE STEPS</p>
                 <h2>How it works</h2>
