@@ -107,3 +107,54 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- SECTION 4: Users can add and remove property cards. -->
+                <div class="form-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="step-label">02 / YOUR DESTINATIONS</span>
+                            <h3>Places to visit</h3>
+                            <p class="card-description">Add each destination you would like to include in your tour.</p>
+                        </div>
+                        <span class="heading-icon">⌂</span>
+                    </div>
+
+                    <div id="propertyList">
+                        <!-- The first property is shown by default. -->
+                        <div class="property-item">
+                            <div class="property-topline">
+                                <span class="property-number">Destination 1</span>
+                                <button type="button" class="remove-button" disabled>Remove</button>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Property / place name</label>
+                                    <input type="text" name="property_name[]" placeholder="e.g. The Residence" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Viewing duration</label>
+                                    <select name="viewing_duration[]" required>
+                                        <option value="">Select duration</option>
+                                        <option value="15">15 minutes</option>
+                                        <option value="30">30 minutes</option>
+                                        <option value="45">45 minutes</option>
+                                        <option value="60">1 hour</option>
+                                        <option value="90">1 hour 30 minutes</option>
+                                        <option value="120">2 hours</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Full address</label>
+                                    <input type="text" name="property_address[]" placeholder="Enter the destination address" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="add-button" id="addProperty">
+                        <span>＋</span> Add another destination
+                    </button>
+                </div>
