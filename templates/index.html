@@ -1,108 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Viewing Scheduler</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartView | Plan Your Tour</title>
+
+    <!-- Flask serves CSS files from the static folder. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header class="top">
-    <h1>Smart Viewing Scheduler</h1>
-    <p>Tell us where you start and which properties you want to see. We will plan the visit order for you.</p>
-  </header>
+    <!-- SECTION 1: Main navigation bar -->
+    <header class="site-header" id="home">
+        <nav class="navbar">
+            <a class="brand" href="#home" aria-label="SmartView homepage">
+                <span class="brand-mark">SV</span>
+                <span>SmartView</span>
+            </a>
 
-  <main>
-    {% if errors %}
-    <div class="errors" role="alert">
-      <strong>Fix these before planning your tour:</strong>
-      <ul>
-        {% for message in errors %}<li>{{ message }}</li>{% endfor %}
-      </ul>
-    </div>
-    {% endif %}
-
-    <form method="post" action="{{ url_for('plan') }}" novalidate>
-      <section class="panel">
-        <h2>Tour setup</h2>
-        <div class="field">
-          <label for="start_location">Starting address or landmark</label>
-          <input id="start_location" name="start_location" type="text"
-                 placeholder="e.g. Multimedia University, Cyberjaya"
-                 value="{{ form.get('start_location', '') }}">
-        </div>
-        <div class="field short">
-          <label for="start_time">Tour start time</label>
-          <input id="start_time" name="start_time" type="time"
-                 value="{{ form.get('start_time', '09:00') }}">
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Properties to visit</h2>
-        <div id="property-list" data-max="{{ max_properties }}">
-          {% for p in properties %}
-          <div class="property-row">
-            <div class="row-head">
-              <span class="row-number">Property {{ loop.index }}</span>
-              <button type="button" class="link-btn remove-row">Remove</button>
+            <div class="nav-links">
+                <a class="active" href="#home">Home</a>
+                <a href="#plan-tour">Plan a Tour</a>
+                <a href="#how-it-works">How It Works</a>
             </div>
-            <div class="field">
-              <label>Title</label>
-              <input name="title" type="text" placeholder="e.g. Condo at Cyberjaya City Centre" value="{{ p.title }}">
+
+            <!-- These buttons are visual links for now.
+                 Actual login and registration need separate Flask routes. -->
+            <div class="account-links">
+                <a class="login-link" href="{{ url_for('login') if false else '#' }}">Log in</a>
+                <a class="signup-button" href="{{ url_for('register') if false else '#' }}">Create an account</a>
             </div>
-            <div class="field">
-              <label>Address</label>
-              <input name="address" type="text" placeholder="Full address" value="{{ p.address }}">
+
+            <!-- Mobile navigation button -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+                ☰
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION 2: Welcome banner / hero -->
+        <section class="welcome-section" id="how-it-works">
+            <div class="welcome-content">
+                <p class="eyebrow">A BETTER WAY TO PLAN YOUR DAY</p>
+                <h1>Make every stop<br><span>count.</span></h1>
+                <p class="welcome-subtitle">
+                    Plan your destinations. Optimise your journey.
+                    Make every visit count.
+                </p>
+                <a class="primary-button hero-button" href="#plan-tour">Start planning <span>→</span></a>
+                <p class="hero-note">A clearer plan for a smoother day of visits.</p>
             </div>
-            <div class="field short">
-              <label>Viewing time (minutes)</label>
-              <input name="duration" type="number" min="5" max="240" value="{{ p.duration }}">
+
+            <!-- Decorative route illustration made with CSS, not an external image. -->
+            <div class="route-art" aria-label="Illustration of a route connecting destinations">
+                <div class="art-label label-start"><span class="dot"></span> Starting point</div>
+                <div class="route-line"></div>
+                <div class="art-stop stop-one">1</div>
+                <div class="art-stop stop-two">2</div>
+                <div class="art-stop stop-three">3</div>
+                <div class="art-house">⌂</div>
+                <div class="art-caption">Your day, organised.</div>
             </div>
-          </div>
-          {% endfor %}
-        </div>
-        <button type="button" id="add-row" class="secondary">Add another property</button>
-      </section>
-
-      <button type="submit" class="primary">Plan my tour</button>
-    </form>
-
-    {% if tour %}
-    <section class="panel result">
-      <h2>Your request is valid</h2>
-      <p>Starting from <strong>{{ tour.start_location }}</strong> at <strong>{{ tour.start_time }}</strong>.</p>
-      <ol>
-        {% for p in tour.properties %}
-        <li><strong>{{ p.title }}</strong>, {{ p.address }} ({{ p.duration }} min)</li>
-        {% endfor %}
-      </ol>
-      <p class="note">The optimised route and timeline will appear here once the backend and timeline code are connected.</p>
-    </section>
-    {% endif %}
-  </main>
-
-  <template id="row-template">
-    <div class="property-row">
-      <div class="row-head">
-        <span class="row-number">Property</span>
-        <button type="button" class="link-btn remove-row">Remove</button>
-      </div>
-      <div class="field">
-        <label>Title</label>
-        <input name="title" type="text" placeholder="e.g. Condo at Cyberjaya City Centre">
-      </div>
-      <div class="field">
-        <label>Address</label>
-        <input name="address" type="text" placeholder="Full address">
-      </div>
-      <div class="field short">
-        <label>Viewing time (minutes)</label>
-        <input name="duration" type="number" min="5" max="240" value="30">
-      </div>
-    </div>
-  </template>
-
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
-</body>
-</html>
+        </section>
