@@ -443,3 +443,167 @@ a {
 .add-button span {
     font-size: 18px;
 }
+/* Form footer and submit button */
+.submit-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 3px;
+}
+
+.submit-area strong {
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.submit-area p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.generate-button {
+    min-width: 220px;
+}
+
+/* How it works cards */
+.how-section {
+    padding: 65px 4%;
+    background: #edf2f1;
+}
+
+.steps-grid {
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.step-card {
+    padding: 25px;
+    border: 1px solid #e1e8e6;
+    border-radius: 11px;
+    background: white;
+}
+
+.step-number {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.step-card h3 {
+    margin: 12px 0 7px;
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.step-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Footer */
+.site-footer {
+    min-height: 95px;
+    padding: 22px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--navy);
+    color: #d4dfe7;
+}
+
+.footer-brand {
+    color: white;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* Responsive layout for tablets and phones */
+@media (max-width: 760px) {
+    .navbar {
+        min-height: 66px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links,
+    .account-links {
+        display: none;
+    }
+
+    /* JavaScript adds this class when the mobile menu is opened. */
+    .navbar.menu-open {
+        flex-wrap: wrap;
+        padding: 13px 0;
+    }
+
+    .navbar.menu-open .nav-links,
+    .navbar.menu-open .account-links {
+        display: flex;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 17px;
+    }
+
+    .welcome-section {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .route-art {
+        display: none;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-area {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .generate-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .welcome-section h1 {
+        font-size: 43px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
