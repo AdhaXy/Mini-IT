@@ -78,17 +78,13 @@ a {
     color: var(--teal);
 }
  
-.signup-button {
+.clear-button {
     padding: 11px 17px;
     border-radius: 8px;
     background: var(--navy);
     color: white;
     font-size: 13px;
     font-weight: 700;
-}
- 
-.signup-button:hover {
-    background: var(--navy-light);
 }
  
 .menu-toggle {

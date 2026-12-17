@@ -137,11 +137,7 @@ def plan():
         max_properties=MAX_PROPERTIES,
     )
 
-# Guest mode route
-@app.route('/guest')
-def guest():
-    # Allow guests to access the homepage without creating an account
-    return redirect(url_for('index'))
+from flask import Flask, render_template, request
 
 if __name__ == "__main__":
     app.run(debug=True)
