@@ -23,13 +23,11 @@
                 <a href="#how-it-works">How It Works</a>
             </div>
 
-            <!-- Guest mode: users can access the scheduler without registering -->
-             <div class="account-links">
-              <a class="signup-button" href="{{ url_for('guest') }}">
-                Continue as Guest
-              </a>
+                        <!-- Clears the whole planner form and scrolls back to it -->
+            <div class="account-links">
+                <button type="button" class="signup-button" id="clearForm">Clear Form</button>
             </div>
-
+            
             <!-- Mobile navigation button -->
             <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
                 ☰
@@ -168,7 +166,7 @@
                 <!-- Form submission button -->
                 <div class="submit-area">
                     <div>
-                        <strong>Ready to plan your route?</strong>
+                        <strong>Ready to plan your route? Let's get started!</strong>
                     </div>
                     <button type="submit" class="primary-button generate-button">
                         Generate my schedule <span>→</span>

@@ -88,5 +88,36 @@ const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
 
 tourDateInput.min = localToday;
 
+// Clear Form button: empty every field and keep only one destination card.
+const clearFormButton = document.getElementById("clearForm");
+
+clearFormButton.addEventListener("click", function () {
+    const form = document.querySelector(".planner-form");
+
+    form.querySelectorAll('input[type="text"], input[type="date"]').forEach(function (input) {
+        input.value = "";
+    });
+    form.querySelectorAll("select").forEach(function (select) {
+        select.value = "";
+    });
+    document.getElementById("tour_start_time").value = "09:00";
+
+    // Remove every destination card except the first one.
+    propertyList.querySelectorAll(".property-item").forEach(function (card, index) {
+        if (index > 0) {
+            card.remove();
+        }
+    });
+
+    // Remove the red error box if it is showing.
+    const errorBox = form.querySelector(".form-errors");
+    if (errorBox) {
+        errorBox.remove();
+    }
+
+    updatePropertyNumbers();
+    document.getElementById("plan-tour").scrollIntoView();
+});
+
 // Run once when the page loads so the first Remove button is disabled.
 updatePropertyNumbers();
