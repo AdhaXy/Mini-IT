@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, jsonify
+from maps_service import get_distance_matrix
 
 app = Flask(__name__)
 
@@ -70,6 +71,17 @@ def optimise():
         return jsonify({"error": "Please send locations."}), 400
     return jsonify({"message": "Not done yet (Part 3)", "order": data["locations"]})
 
+# Part 2: get distance and time between locations
+@app.route("/api/distance", methods=["POST"])
+def api_distance():
+    data = request.get_json()
+    if data is None or "locations" not in data:
+        return jsonify({"error": "Please send locations."}), 400
+
+    result = get_distance_matrix(data["locations"])
+    if result["ok"] == False:
+        return jsonify({"error": result["error"]}), 502
+    return jsonify(result)
 
 # page not found
 @app.errorhandler(404)
