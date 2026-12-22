@@ -55,6 +55,29 @@
                 <h2>Plan your tour</h2>
                 <p>Enter your details and the places you want to visit.</p>
             </div>
+        <!-- Tour summary: only shown after the form passes validation.
+        Teammates can replace this with the optimised route and timeline. -->
+            {% if tour %}
+            <div class="form-card tour-summary" id="tour-summary">
+                <span class="step-label">TOUR SUMMARY</span>
+                <h3>Your tour is ready to plan</h3>
+                <p class="card-description">
+                    Starting from <strong>{{ tour.start_location }}</strong>
+                    on {{ tour.date }} at {{ tour.start_time }}.
+                </p>
+                <ol class="summary-list">
+                    {% for p in tour.properties %}
+                    <li>
+                        <strong>{{ p.title }}</strong> &ndash; {{ p.address }}
+                        <span>{{ p.duration }} min</span>
+                    </li>
+                    {% endfor %}
+                </ol>
+                <p class="card-description">
+                    {{ tour.properties|length }} destination(s), {{ tour.properties|sum(attribute='duration') }} minutes of viewing in total.
+                </p>
+            </div>
+            {% endif %}
 
             <!-- Form submits to the Flask homepage route. Keep the field names
                  consistent with the variables used in app.py. -->
@@ -79,7 +102,7 @@
                             <span class="step-label">01 / TOUR DETAILS</span>
                             <h3>Tour information</h3>
                         </div>
-                        <span class="heading-icon">⌖</span>
+                        <span class="heading-icon">...</span>
                     </div>
 
                     <div class="form-grid">
@@ -118,12 +141,12 @@
                             <h3>Places to visit</h3>
                             <p class="card-description">Add each destination you would like to include in your tour.</p>
                         </div>
-                        <span class="heading-icon">⌂</span>
+                        <span class="heading-icon">...</span>
                     </div>
 
-                    <div id="propertyList">
-                        <!-- One card per property. After a failed submit, the cards are
-                             rebuilt from what the user typed so nothing is lost. -->
+                    <div id="propertyList" data-max="{{ max_properties }}"></div>
+                    <!-- One card per property. After a failed submit, the cards are
+                    rebuilt from what the user typed so nothing is lost. -->
                         {% for p in properties %}
                         <div class="property-item">
                             <div class="property-topline">
@@ -161,6 +184,9 @@
                     <button type="button" class="add-button" id="addProperty">
                         <span>＋</span> Add another destination
                     </button>
+                    <p class="card-description" id="limitNote" hidden>
+                        You can add up to {{ max_properties }} destinations.
+                    </p>
                 </div>
 
                 <!-- Form submission button -->

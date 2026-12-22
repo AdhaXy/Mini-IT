@@ -1,6 +1,6 @@
 # app.py - Smart Viewing Scheduler (form, validation, routes)
 from datetime import datetime, date
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -136,8 +136,6 @@ def plan():
         properties=properties,
         max_properties=MAX_PROPERTIES,
     )
-
-from flask import Flask, render_template, request
 
 if __name__ == "__main__":
     app.run(debug=True)

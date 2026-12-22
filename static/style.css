@@ -525,3 +525,28 @@ a {
     border-color: #c0392b;
     background: #fff7f6;
 }
+
+/* ---------- Tour summary (shown after a valid submit) ---------- */
+.tour-summary {
+    margin-bottom: 24px;
+}
+
+.summary-list {
+    margin: 14px 0;
+    padding-left: 22px;
+}
+
+.summary-list li {
+    margin-bottom: 8px;
+}
+
+.summary-list li span {
+    margin-left: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

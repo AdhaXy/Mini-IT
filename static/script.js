@@ -1,6 +1,10 @@
 // Add and remove destination cards without refreshing the page.
 const propertyList = document.getElementById("propertyList");
 const addPropertyButton = document.getElementById("addProperty");
+const limitNote = document.getElementById("limitNote");
+
+// The limit comes from app.py (MAX_PROPERTIES) so both sides always agree.
+const maxProperties = parseInt(propertyList.dataset.max, 10) || 8;
 
 // Update the destination labels after a card is added or removed.
 function updatePropertyNumbers() {
@@ -15,10 +19,19 @@ function updatePropertyNumbers() {
         // Keep at least one destination in the form.
         removeButton.disabled = propertyCards.length === 1;
     });
+
+    // Stop adding cards once the maximum is reached.
+    const limitReached = propertyCards.length >= maxProperties;
+    addPropertyButton.disabled = limitReached;
+    limitNote.hidden = !limitReached;
 }
 
 // Create another destination form using the same input names.
 addPropertyButton.addEventListener("click", function () {
+    if (propertyList.querySelectorAll(".property-item").length >= maxProperties) {
+        return;
+    }
+
     const newCard = document.createElement("div");
     newCard.className = "property-item";
 
